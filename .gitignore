@@ -1,0 +1,34 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Cấu hình riêng từng máy (chứa mật khẩu DB) ---
+# config.local.php là bản ghi đè cấu hình cho máy đang chạy (XAMPP/WAMP...).
+# Mẫu có commit: config/config.local.example.php
+config/config.local.php
+.env
+.env.*
+
+/_backup_stitch/
+/image/
+/src/
+
+/gamecraft.sql
+/database/init.sql
+
+*.log
+logs/
+tmp/
+sessions/
+*.tmp
+
+/vendor/
+/node_modules/
+*.sqlite
+*.sqlite3
+.phpunit.result.cache
+*.md

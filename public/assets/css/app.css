@@ -1,0 +1,242 @@
+/*
+ * GameCraft — lớp CSS bổ sung trên Tailwind CDN.
+ *
+ * Toàn bộ palette / font / bo góc dùng token của Tailwind (khai báo trong
+ * views/layouts/app.php qua tailwind.config). File này chỉ chứa những thứ
+ * biểu thức utility không diễn đạt được.
+ */
+
+/* ---------- Minecraft 3x3 crafting GUI (MH04 / MH09) ---------- */
+.mc-gui-panel {
+    background-color: #C6C6C6;
+    border-top: 4px solid #FFFFFF;
+    border-left: 4px solid #FFFFFF;
+    border-bottom: 4px solid #555555;
+    border-right: 4px solid #555555;
+}
+
+.mc-gui-title {
+    color: #3F3F3F;
+}
+
+.mc-gui-grid {
+    background-color: #373737;
+}
+
+.mc-gui-slot {
+    background-color: #8B8B8B;
+    border-top: 2px solid #373737;
+    border-left: 2px solid #373737;
+    border-bottom: 2px solid #FFFFFF;
+    border-right: 2px solid #FFFFFF;
+}
+
+.mc-gui-count {
+    text-shadow: 2px 2px 0 #3F3F3F;
+}
+
+/* ---------- Form select không hiện mũi tên mặc định (giữ icon vật phẩm bên trái) ---------- */
+.no-select-arrow {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: none !important;
+}
+
+/* ---------- Ô "…" nhập số trang: trông y như một dấu "…" ---------- */
+.pagination-jump {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+    min-width: 0;
+}
+
+.pagination-jump::-webkit-outer-spin-button,
+.pagination-jump::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* ---------- Tiện ích nhỏ ---------- */.text-balance {
+    text-wrap: balance;
+}
+
+/* Ẩn thanh cuộn cho danh sách vật phẩm trong popup chọn */
+.thin-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+    background: #E2E8F0;
+    border-radius: 9999px;
+}
+
+/* Khi cần ẩn phần tử (dùng bởi JS nhỏ ở layouts) */
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Popup chọn vật phẩm: hiệu ứng thu phóng khi mở / đóng ---------- */
+@keyframes picker-backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes picker-backdrop-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* Hộp thoại phóng to dần từ phía trên, hơi nhô lên rồi ổn định. */
+@keyframes picker-panel-in {
+    from { opacity: 0; transform: scale(0.9) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes picker-panel-out {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to   { opacity: 0; transform: scale(0.94) translateY(-8px); }
+}
+
+.picker-panel {
+    transform-origin: top center;
+    will-change: transform, opacity;
+}
+
+.picker-root.anim-in .picker-backdrop {
+    animation: picker-backdrop-in 160ms ease-out both;
+}
+
+.picker-root.anim-in .picker-panel {
+    animation: picker-panel-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.picker-root.is-closing .picker-backdrop {
+    animation: picker-backdrop-out 150ms ease-in both;
+}
+
+.picker-root.is-closing .picker-panel {
+    animation: picker-panel-out 150ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .picker-root.anim-in .picker-backdrop,
+    .picker-root.anim-in .picker-panel,
+    .picker-root.is-closing .picker-backdrop,
+    .picker-root.is-closing .picker-panel {
+        animation: none;
+    }
+}
+
+/* ---------- Sidebar quản trị: thu gọn / mở rộng (MH06B) ----------
+ * Bề rộng, padding, căn chỉnh đặt hết trong khối này thay vì dùng utility
+ * Tailwind, để mỗi lần bấm chỉ đổi đúng một thuộc tính data-collapsed và
+ * không bị JIT của Tailwind CDN sinh class trễ (gây nháy khi chuyển trạng thái).
+ * Mặc định (data-collapsed="false") trùng với markup mở rộng sẵn có.
+ */
+.admin-sidebar {
+    width: 16rem;                      /* w-64 */
+    transition: width 200ms ease-out;
+}
+
+.admin-sidebar .sidebar-header {
+    padding-left: 1.25rem;             /* px-5 */
+    padding-right: 1.25rem;
+}
+
+.admin-sidebar .sidebar-nav,
+.admin-sidebar .sidebar-footer {
+    padding: 1rem;                     /* p-4 */
+}
+
+.admin-sidebar[data-collapsed="true"] {
+    width: 5rem;                       /* w-20 */
+}
+
+.admin-sidebar[data-collapsed="true"] .sidebar-header {
+    padding-left: 0;
+    padding-right: 0;
+    justify-content: center;
+    gap: 0;
+}
+
+.admin-sidebar[data-collapsed="true"] .sidebar-nav,
+.admin-sidebar[data-collapsed="true"] .sidebar-footer {
+    align-items: center;
+}
+
+/* Nhãn chữ ẩn hẳn khi thu gọn (không dùng opacity để không chiếm bề rộng). */
+.admin-sidebar[data-collapsed="true"] [data-sidebar-label] {
+    display: none;
+}
+
+/* Mục menu / tài khoản / nút co về ô vuông 44x44, icon căn giữa. */
+.admin-sidebar[data-collapsed="true"] [data-nav-item],
+.admin-sidebar[data-collapsed="true"] .sidebar-pill {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+}
+
+/* Thanh cuộn vẫn có thể xuất hiện khi menu dài: thu gọn thanh cho gọn. */
+.admin-sidebar {
+    scrollbar-width: thin;
+}
+
+/* Thanh phân trang nổi của trang admin bù đúng bề rộng sidebar, ở mọi trạng
+   thái thu gọn / mở rộng và ngay cả khi JS đo đạc chưa kịp chạy. Bề rộng lấy
+   theo biến riêng; app.js cập nhật biến này khớp với sidebar đang co giãn.
+   Bản inline nằm trong vùng nội dung nên tự co giãn theo, không cần bù. */
+.admin-pager-fixed {
+    --admin-sidebar-offset: 16rem;
+    left: calc(0.75rem + var(--admin-sidebar-offset));
+    right: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .admin-pager-fixed {
+        left: calc(1rem + var(--admin-sidebar-offset));
+        right: 1rem;
+        max-width: none;
+    }
+}
+
+.sidebar-collapsed-pending .admin-sidebar {
+    width: 5rem !important;
+}
+
+/* Bề rộng bù cho thanh phân trang nổi: theo đúng trạng thái đã chọn, kể cả
+   trước khi app.js kịp chạy. app.js cập nhật biến này liên tục trong lúc
+   sidebar co giãn để thanh nổi bám sát mép vùng nội dung. */
+.sidebar-collapsed-pending .admin-pager-fixed,
+.admin-sidebar[data-collapsed="true"] ~ * .admin-pager-fixed {
+    --admin-sidebar-offset: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar {
+        transition: none;
+    }
+}
+
+/* ---------- Footer: dải cỏ – đất Minecraft ----------
+ * nen_dat.png (1151×142) là dải texture ngang, mép trên là cỏ. Dùng làm nền
+ * lặp theo chiều ngang và neo đáy để hàng cỏ luôn nằm sát mép trên footer;
+ * phần đất phía dưới phủ kín chiều cao còn lại nên footer cao bao nhiêu cũng
+ * liền mạch. Chữ chuyển sang trắng và có bóng để nổi trên nền đất nâu.
+ */
+.site-footer {
+    position: relative;
+    border-top: 0;
+    height: 96px;                     /* footer chỉ còn ảnh nền nên cần chiều cao cố định */
+    background-color: #6B4A2F;        /* màu đất, chống nháy trước khi ảnh tải xong */
+    background-image: url("/assets/img/bg/nen_dat.png");
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: auto 100%;
+}
+
