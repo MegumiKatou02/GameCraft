@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Nhận ảnh tải lên từ form (input file / kéo thả) và lưu vào thư mục sprite.
- *
- * Chỉ chấp nhận PNG/JPEG/WEBP thật sự (kiểm tra MIME bằng finfo + đọc được
- * kích thước ảnh), đổi tên tệp an toàn và không bao giờ ghi đè ảnh có sẵn.
- */
 final class Upload
 {
     /**
@@ -82,7 +76,7 @@ final class Upload
         return ['filename' => $filename, 'error' => null];
     }
 
-    /** Tên tệp an toàn, duy nhất: "diamond-sword.png", "diamond-sword-2.png", … */
+    /** Tên tệp an toàn, duy nhất: "diamond_sword.png", "diamond_sword_2.png", … */
     private static function uniqueName(string $dir, string $baseName, string $extension): string
     {
         $base = self::slug($baseName);
@@ -97,14 +91,13 @@ final class Upload
         $i = 2;
 
         while (is_file(rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $candidate)) {
-            $candidate = $base . '-' . $i . '.' . $extension;
+            $candidate = $base . '_' . $i . '.' . $extension;
             $i++;
         }
 
         return $candidate;
     }
 
-    /** Bỏ dấu tiếng Việt, chỉ giữ a-z 0-9 và gạch nối. */
     private static function slug(string $text): string
     {
         $map = [
@@ -121,9 +114,9 @@ final class Upload
 
         $text = mb_strtolower($text, 'UTF-8');
         $text = strtr($text, $map);
-        $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
+        $text = preg_replace('/[^a-z0-9]+/', '_', $text) ?? '';
 
-        return trim($text, '-');
+        return trim($text, '_');
     }
 
     private static function humanSize(int $bytes): string

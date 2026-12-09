@@ -32,3 +32,4 @@ sessions/
 *.sqlite3
 .phpunit.result.cache
 *.md
+*.sql

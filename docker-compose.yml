@@ -28,8 +28,6 @@ services:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
-      - ./gamecraft.sql:/docker-entrypoint-initdb.d/01-gamecraft.sql:ro
-      - ./database/init.sql:/docker-entrypoint-initdb.d/02-fixes.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
       interval: 5s
