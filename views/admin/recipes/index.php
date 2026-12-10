@@ -28,10 +28,10 @@ $baseQuery = array_filter([
     </div>
     <div class="md:col-span-4 flex flex-col gap-1.5">
       <label for="recipe-filter-cat" class="font-section text-label-sm text-ink-secondary">Loại vật phẩm đầu ra</label>
-      <select id="recipe-filter-cat" name="loai" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+      <select id="recipe-filter-cat" name="loai" data-select class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả loại</option>
         <?php foreach ($categories as $cat): ?>
-          <option value="<?= (int) $cat['ma_loai'] ?>" <?= $filters['category'] === $cat['ma_loai'] ? 'selected' : '' ?>><?= e($cat['label']) ?></option>
+          <option value="<?= (int) $cat['ma_loai'] ?>" data-icon="<?= e($cat['icon_url']) ?>" <?= $filters['category'] === $cat['ma_loai'] ? 'selected' : '' ?>><?= e($cat['label']) ?></option>
         <?php endforeach; ?>
       </select>
     </div>
