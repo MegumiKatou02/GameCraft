@@ -441,6 +441,7 @@
       var options = Array.prototype.map.call(select.options, function (opt) {
         return {
           label: cleanLabel(opt.textContent),
+          icon: opt.dataset.icon || '',
           disabled: opt.disabled
         };
       });
@@ -472,6 +473,13 @@
       var valueSpan = document.createElement('span');
       valueSpan.className = 'gc-select__value';
       trigger.appendChild(valueSpan);
+
+      var triggerIcon = document.createElement('img');
+      triggerIcon.className = 'gc-select__icon';
+      triggerIcon.alt = '';
+      triggerIcon.setAttribute('aria-hidden', 'true');
+      triggerIcon.hidden = true;
+      trigger.appendChild(triggerIcon);
 
       var chevron = document.createElement('span');
       chevron.className = 'gc-select__chevron';
@@ -513,6 +521,17 @@
         check.innerHTML = CHECK;
         li.appendChild(check);
 
+        // Logo loại vật phẩm nằm sát mép phải của option.
+        if (opt.icon) {
+          var icon = document.createElement('img');
+          icon.className = 'gc-select__icon';
+          icon.src = opt.icon;
+          icon.alt = '';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.loading = 'lazy';
+          li.appendChild(icon);
+        }
+
         li.addEventListener('click', function () {
           choose(index);
         });
@@ -545,6 +564,17 @@
           el.setAttribute('aria-selected', index === select.selectedIndex ? 'true' : 'false');
         });
         valueSpan.textContent = activeOptionLabel();
+
+        // Icon trong trigger đi theo lựa chọn hiện tại.
+        var current = select.options[select.selectedIndex];
+        var icon = current && current.dataset ? (current.dataset.icon || '') : '';
+        if (icon) {
+          triggerIcon.src = icon;
+          triggerIcon.hidden = false;
+        } else {
+          triggerIcon.removeAttribute('src');
+          triggerIcon.hidden = true;
+        }
       }
 
       function setActive(index) {

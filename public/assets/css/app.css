@@ -168,6 +168,16 @@
     transform: rotate(180deg);
 }
 
+/* Sprite đại diện loại vật phẩm (lấy từ data-icon của <option>) — cùng kích
+ * thước / cách hiển thị với icon loại trên trang chủ. */
+.gc-select__icon {
+    display: inline-block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+}
+
 .gc-select__menu {
     position: absolute;
     top: calc(100% + 6px);
