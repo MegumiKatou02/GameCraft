@@ -41,10 +41,10 @@ $target         = $target ?? '';
         <span class="material-symbols-outlined absolute left-3 text-ink-secondary text-card-title" aria-hidden="true">search</span>
         <input type="search" data-picker-search placeholder="Tìm kiếm vật phẩm..." class="w-full bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary pl-10 pr-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
       </div>
-      <select data-picker-category aria-label="Lọc theo loại sản phẩm" class="w-full bg-page-bg border border-line-soft text-ink-primary px-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+      <select data-select data-picker-category aria-label="Lọc theo loại sản phẩm" class="w-full bg-page-bg border border-line-soft text-ink-primary px-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả loại</option>
         <?php foreach ($categories as $cat): ?>
-          <option value="<?= e($cat['label']) ?>"><?= e($cat['label']) ?></option>
+          <option value="<?= e($cat['label']) ?>" data-icon="<?= e($cat['icon_url']) ?>"><?= e($cat['label']) ?></option>
         <?php endforeach; ?>
       </select>
     </div>

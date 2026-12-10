@@ -9,6 +9,7 @@
  * @var array $categories
  * @var array $rarities
  */
+$rarityClasses = \App\Repositories\ItemRepository::RARITY_CLASS;
 $baseQuery = array_filter([
     'q'        => $filters['keyword'],
     'loai'     => $filters['category'] ?: '',
@@ -32,25 +33,25 @@ $baseQuery = array_filter([
     </div>
     <div class="md:col-span-3 flex flex-col gap-1.5">
       <label for="admin-filter-cat" class="font-section text-label-sm text-ink-secondary">Loại</label>
-      <select id="admin-filter-cat" name="loai" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+      <select id="admin-filter-cat" name="loai" data-select class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả loại</option>
         <?php foreach ($categories as $cat): ?>
-          <option value="<?= (int) $cat['ma_loai'] ?>" <?= $filters['category'] === $cat['ma_loai'] ? 'selected' : '' ?>><?= e($cat['label']) ?></option>
+          <option value="<?= (int) $cat['ma_loai'] ?>" data-icon="<?= e($cat['icon_url']) ?>" <?= $filters['category'] === $cat['ma_loai'] ? 'selected' : '' ?>><?= e($cat['label']) ?></option>
         <?php endforeach; ?>
       </select>
     </div>
     <div class="md:col-span-2 flex flex-col gap-1.5">
       <label for="admin-filter-rarity" class="font-section text-label-sm text-ink-secondary">Độ hiếm</label>
-      <select id="admin-filter-rarity" name="do_hiem" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+      <select id="admin-filter-rarity" name="do_hiem" data-select class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả</option>
         <?php foreach ($rarities as $value => $label): ?>
-          <option value="<?= e($value) ?>" <?= $filters['rarity'] === $value ? 'selected' : '' ?>><?= e($label) ?></option>
+          <option value="<?= e($value) ?>" data-rarity="<?= e($rarityClasses[$value] ?? 'common') ?>" <?= $filters['rarity'] === $value ? 'selected' : '' ?>><?= e($label) ?></option>
         <?php endforeach; ?>
       </select>
     </div>
     <div class="md:col-span-2 flex flex-col gap-1.5">
       <label for="admin-filter-status" class="font-section text-label-sm text-ink-secondary">Trạng thái</label>
-      <select id="admin-filter-status" name="hien_thi" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+      <select id="admin-filter-status" name="hien_thi" data-select class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả</option>
         <option value="1" <?= $filters['visible'] === 1 ? 'selected' : '' ?>>Đang hiển thị</option>
         <option value="0" <?= $filters['visible'] === 0 ? 'selected' : '' ?>>Đang ẩn</option>
