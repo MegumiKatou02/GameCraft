@@ -74,6 +74,6 @@ $isRecipes = str_starts_with($path, '/recipes');
     <footer class="site-footer mt-8 h-24" aria-hidden="true"></footer>
   </div>
 
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=<?= @filemtime(dirname(__DIR__, 2) . '/public/assets/js/app.js') ?: '1' ?>" defer></script>
 </body>
 </html>

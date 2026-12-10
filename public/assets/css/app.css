@@ -82,6 +82,218 @@
     margin: 0;
 }
 
+/* ---------- Dropdown tùy biến (nâng cấp <select> bằng JS, xem app.js) ----------
+ * Trình duyệt chỉ cho đổi kiểu ô select, còn danh sách xổ xuống vẫn do hệ điều
+ * hành vẽ nên luôn lệch tông với thiết kế. Khối này dựng lại danh sách bằng
+ * <button> + <ul role="listbox">, giữ nguyên <select> ẩn phía sau để form vẫn
+ * gửi đúng name/value như cũ. Màu lấy đúng token trong tailwind.config.
+ */
+.gc-select {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Giữ select gốc trong form nhưng đưa ra khỏi giao diện. */
+.gc-select > select.gc-select__native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gc-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    background-color: #F8FAFC;          /* page-bg */
+    border: 1px solid #E2E8F0;          /* line-soft */
+    border-radius: 20px;                /* rounded-xl */
+    color: #0F172A;                     /* ink-primary */
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 10px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.gc-select__trigger:hover {
+    border-color: #CBD5E1;
+    background-color: #FFFFFF;
+}
+
+.gc-select__trigger:focus-visible,
+.gc-select.is-open .gc-select__trigger {
+    outline: none;
+    border-color: #15803D;              /* emerald-action */
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.16);
+}
+
+.gc-select__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gc-select__chevron {
+    display: inline-flex;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: #475569;                     /* ink-secondary */
+    transition: transform 180ms ease-out, color 150ms ease-out;
+}
+
+.gc-select__chevron svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gc-select.is-open .gc-select__chevron {
+    color: #15803D;
+    transform: rotate(180deg);
+}
+
+.gc-select__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 140ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 160ms;
+}
+
+.gc-select.is-open .gc-select__menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+}
+
+/* Không đủ chỗ bên dưới: mở lên trên. */
+.gc-select--up .gc-select__menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: bottom center;
+    transform: translateY(4px) scale(0.98);
+}
+
+.gc-select--up.is-open .gc-select__menu {
+    transform: none;
+}
+
+.gc-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #0F172A;
+    cursor: pointer;
+    user-select: none;
+    scroll-margin: 6px;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.gc-select__option + .gc-select__option {
+    margin-top: 2px;
+}
+
+.gc-select__option-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gc-select__option:hover,
+.gc-select__option.is-active {
+    background-color: #F1F5F9;          /* common-tint */
+}
+
+.gc-select__option[aria-selected="true"] {
+    background-color: #DCFCE7;          /* emerald-tint */
+    color: #14532D;                     /* emerald-ink */
+    font-weight: 600;
+}
+
+.gc-select__option[aria-selected="true"]:hover,
+.gc-select__option[aria-selected="true"].is-active {
+    background-color: #D1FAE5;
+}
+
+.gc-select__option[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.gc-select__check {
+    display: inline-flex;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: #15803D;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 120ms ease-out, transform 140ms ease-out;
+}
+
+.gc-select__check svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gc-select__option[aria-selected="true"] .gc-select__check {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gc-select__trigger,
+    .gc-select__chevron,
+    .gc-select__menu,
+    .gc-select__option,
+    .gc-select__check {
+        transition: none;
+    }
+}
+
 /* ---------- Tiện ích nhỏ ---------- */.text-balance {
     text-wrap: balance;
 }

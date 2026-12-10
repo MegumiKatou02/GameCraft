@@ -228,7 +228,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
                 <input type="search" data-picker-search placeholder="Tìm kiếm vật phẩm..." class="w-full bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary pl-10 pr-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
               </div>
               <div class="col-span-5">
-                <select data-picker-category aria-label="Lọc theo loại sản phẩm" class="w-full bg-page-bg border border-line-soft text-ink-primary px-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
+                <select data-select data-picker-category aria-label="Lọc theo loại sản phẩm" class="w-full bg-page-bg border border-line-soft text-ink-primary px-3 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
                   <option value="">Tất cả loại</option>
                   <?php foreach ($categories as $cat): ?>
                     <option value="<?= e($cat['label']) ?>"><?= e($cat['label']) ?></option>

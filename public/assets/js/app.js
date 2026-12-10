@@ -422,6 +422,245 @@
     });
   });
 
+  // ----- Dropdown tùy biến -----
+  // <select data-select> được thay giao diện bằng button + listbox để danh sách
+  // xổ xuống dùng đúng bảng màu của site (trình duyệt không cho style popup
+  // native). Select gốc vẫn nằm trong form và giữ name/value nên việc gửi
+  // form, các listener 'change' sẵn có hoạt động y như trước.
+  (function () {
+    var uid = 0;
+    var CHEVRON = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 7.75 10 13.25l5.5-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var CHECK = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function cleanLabel(text) {
+      return (text || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function enhance(select) {
+      if (select.dataset.enhanced === 'true') return;
+      var options = Array.prototype.map.call(select.options, function (opt) {
+        return {
+          label: cleanLabel(opt.textContent),
+          disabled: opt.disabled
+        };
+      });
+      if (options.length === 0) return;
+      select.dataset.enhanced = 'true';
+
+      // Bọc select gốc để khung mới chiếm đúng ô lưới của select cũ.
+      var wrapper = document.createElement('div');
+      wrapper.className = 'gc-select';
+      select.parentNode.insertBefore(wrapper, select);
+
+      // Lấy lại padding / bo góc / cỡ chữ của select cũ để khung mới cao bằng
+      // nhau ở mọi biến thể (py-2 ở trang quản trị, py-2.5 ở trang công khai).
+      var computed = window.getComputedStyle(select);
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'gc-select__trigger';
+      trigger.setAttribute('role', 'combobox');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.style.paddingTop = computed.paddingTop;
+      trigger.style.paddingBottom = computed.paddingBottom;
+      trigger.style.paddingLeft = computed.paddingLeft;
+      trigger.style.paddingRight = computed.paddingRight;
+      trigger.style.fontSize = computed.fontSize;
+      trigger.style.lineHeight = computed.lineHeight;
+      trigger.style.borderRadius = computed.borderRadius;
+
+      var valueSpan = document.createElement('span');
+      valueSpan.className = 'gc-select__value';
+      trigger.appendChild(valueSpan);
+
+      var chevron = document.createElement('span');
+      chevron.className = 'gc-select__chevron';
+      chevron.innerHTML = CHEVRON;
+      trigger.appendChild(chevron);
+
+      // Gắn nhãn cho trình đọc màn hình và chuyển focus từ label sang khung mới.
+      var label = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
+      if (label) {
+        trigger.setAttribute('aria-label', cleanLabel(label.textContent));
+        label.addEventListener('click', function (e) {
+          e.preventDefault();
+          trigger.focus();
+        });
+      }
+
+      var menuId = 'gc-select-menu-' + (++uid);
+      var menu = document.createElement('ul');
+      menu.className = 'gc-select__menu thin-scroll';
+      menu.id = menuId;
+      menu.setAttribute('role', 'listbox');
+      trigger.setAttribute('aria-controls', menuId);
+
+      var optionEls = options.map(function (opt, index) {
+        var li = document.createElement('li');
+        li.className = 'gc-select__option';
+        li.id = menuId + '-option-' + index;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        if (opt.disabled) li.setAttribute('aria-disabled', 'true');
+
+        var text = document.createElement('span');
+        text.className = 'gc-select__option-label';
+        text.textContent = opt.label;
+        li.appendChild(text);
+
+        var check = document.createElement('span');
+        check.className = 'gc-select__check';
+        check.innerHTML = CHECK;
+        li.appendChild(check);
+
+        li.addEventListener('click', function () {
+          choose(index);
+        });
+
+        menu.appendChild(li);
+        return li;
+      });
+
+      wrapper.appendChild(select);
+      wrapper.appendChild(trigger);
+      wrapper.appendChild(menu);
+
+      // select gốc chỉ còn nhiệm vụ mang dữ liệu đi gửi form.
+      select.classList.add('gc-select__native');
+      select.tabIndex = -1;
+      select.setAttribute('aria-hidden', 'true');
+
+      var isOpen = false;
+      var activeIndex = 0;
+      var typed = '';
+      var typedTimer = null;
+
+      function activeOptionLabel() {
+        var opt = select.options[select.selectedIndex];
+        return opt ? cleanLabel(opt.textContent) : '';
+      }
+
+      function syncSelection() {
+        optionEls.forEach(function (el, index) {
+          el.setAttribute('aria-selected', index === select.selectedIndex ? 'true' : 'false');
+        });
+        valueSpan.textContent = activeOptionLabel();
+      }
+
+      function setActive(index) {
+        if (index < 0) index = optionEls.length - 1;
+        if (index >= optionEls.length) index = 0;
+        if (optionEls[activeIndex]) optionEls[activeIndex].classList.remove('is-active');
+        activeIndex = index;
+        var el = optionEls[activeIndex];
+        if (!el) return;
+        el.classList.add('is-active');
+        trigger.setAttribute('aria-activedescendant', el.id);
+        el.scrollIntoView({ block: 'nearest' });
+      }
+
+      function openMenu() {
+        if (isOpen) return;
+        isOpen = true;
+        wrapper.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        setActive(select.selectedIndex >= 0 ? select.selectedIndex : 0);
+
+        // Đo sau khi menu đã hiện để chọn hướng mở.
+        var rect = wrapper.getBoundingClientRect();
+        var menuHeight = menu.getBoundingClientRect().height;
+        if (rect.bottom + 6 + menuHeight > window.innerHeight && rect.top > menuHeight + 6) {
+          wrapper.classList.add('gc-select--up');
+        }
+      }
+
+      function closeMenu(refocus) {
+        if (!isOpen) return;
+        isOpen = false;
+        wrapper.classList.remove('is-open');
+        wrapper.classList.remove('gc-select--up');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.removeAttribute('aria-activedescendant');
+        if (optionEls[activeIndex]) optionEls[activeIndex].classList.remove('is-active');
+        if (refocus) trigger.focus();
+      }
+
+      function choose(index) {
+        if (!options[index] || options[index].disabled) return;
+        if (select.selectedIndex !== index) {
+          select.selectedIndex = index;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        syncSelection();
+        closeMenu(true);
+      }
+
+      trigger.addEventListener('click', function () {
+        if (isOpen) {
+          closeMenu(true);
+        } else {
+          openMenu();
+        }
+      });
+
+      trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!isOpen) openMenu(); else setActive(activeIndex + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isOpen) openMenu(); else setActive(activeIndex - 1);
+        } else if (e.key === 'Home') {
+          if (!isOpen) return;
+          e.preventDefault();
+          setActive(0);
+        } else if (e.key === 'End') {
+          if (!isOpen) return;
+          e.preventDefault();
+          setActive(optionEls.length - 1);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!isOpen) openMenu(); else choose(activeIndex);
+        } else if (e.key === 'Escape') {
+          if (!isOpen) return;
+          e.preventDefault();
+          closeMenu(true);
+        } else if (e.key === 'Tab') {
+          closeMenu(false);
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          // Gõ chữ để nhảy nhanh tới lựa chọn bắt đầu bằng chữ đó.
+          e.preventDefault();
+          if (!isOpen) openMenu();
+          typed += e.key.toLowerCase();
+          window.clearTimeout(typedTimer);
+          typedTimer = window.setTimeout(function () { typed = ''; }, 500);
+          for (var step = 1; step <= options.length; step++) {
+            var index = (activeIndex + step) % options.length;
+            if (!options[index].disabled && options[index].label.toLowerCase().indexOf(typed) === 0) {
+              setActive(index);
+              return;
+            }
+          }
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (isOpen && !wrapper.contains(e.target)) closeMenu(false);
+      });
+
+      window.addEventListener('resize', function () {
+        closeMenu(false);
+      });
+
+      // Đồng bộ nếu giá trị select bị đổi từ nơi khác (ví dụ reset form).
+      select.addEventListener('change', syncSelection);
+
+      syncSelection();
+    }
+
+    document.querySelectorAll('select[data-select]').forEach(enhance);
+  })();
+
   // ----- Bảng nguyên liệu: thêm / xóa dòng (form cũ) -----
   // Form công thức mới dùng bàn chế tạo 3x3 tự quản lý trong views/admin/recipes/form.php,
   // nên khối này chỉ còn tác dụng với markup kiểu bảng cũ (nếu xuất hiện).
