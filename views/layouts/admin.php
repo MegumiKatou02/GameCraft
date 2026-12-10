@@ -53,15 +53,15 @@ $navClass = static fn (bool $active): string => $active
           </button>
 
           <nav aria-label="Menu quản trị" class="sidebar-nav p-4 flex flex-col gap-2">
-            <a href="/admin/items" data-nav-item title="Quản lý vật phẩm" aria-label="Quản lý vật phẩm" class="px-4 py-2.5 rounded-full font-label text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isItems) ?>" <?= $isItems ? 'aria-current="page"' : '' ?>>
+            <a href="/admin/items" data-nav-item title="Quản lý vật phẩm" aria-label="Quản lý vật phẩm" class="px-4 py-2.5 rounded-full font-section text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isItems) ?>" <?= $isItems ? 'aria-current="page"' : '' ?>>
               <span class="material-symbols-outlined text-card-title shrink-0" aria-hidden="true">inventory_2</span>
               <span data-sidebar-label class="whitespace-nowrap">Quản lý vật phẩm</span>
             </a>
-            <a href="/admin/recipes" data-nav-item title="Quản lý công thức" aria-label="Quản lý công thức" class="px-4 py-2.5 rounded-full font-label text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isRecipes) ?>" <?= $isRecipes ? 'aria-current="page"' : '' ?>>
+            <a href="/admin/recipes" data-nav-item title="Quản lý công thức" aria-label="Quản lý công thức" class="px-4 py-2.5 rounded-full font-section text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isRecipes) ?>" <?= $isRecipes ? 'aria-current="page"' : '' ?>>
               <span class="material-symbols-outlined text-card-title shrink-0" aria-hidden="true">menu_book</span>
               <span data-sidebar-label class="whitespace-nowrap">Quản lý công thức</span>
             </a>
-            <a href="/admin/categories" data-nav-item title="Quản lý loại vật phẩm" aria-label="Quản lý loại vật phẩm" class="px-4 py-2.5 rounded-full font-label text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isCategories) ?>" <?= $isCategories ? 'aria-current="page"' : '' ?>>
+            <a href="/admin/categories" data-nav-item title="Quản lý loại vật phẩm" aria-label="Quản lý loại vật phẩm" class="px-4 py-2.5 rounded-full font-section text-label-md flex items-center gap-2.5 transition-colors <?= $navClass($isCategories) ?>" <?= $isCategories ? 'aria-current="page"' : '' ?>>
               <span class="material-symbols-outlined text-card-title shrink-0" aria-hidden="true">category</span>
               <span data-sidebar-label class="whitespace-nowrap">Quản lý loại vật phẩm</span>
             </a>
@@ -74,13 +74,13 @@ $navClass = static fn (bool $active): string => $active
             <img src="/assets/img/logo/Minecraft_Steve_Face.jpg" alt="" aria-hidden="true" class="w-4 h-4 object-cover shrink-0">
             <span data-sidebar-label class="font-label text-label-md text-white whitespace-nowrap"><?= e($authUser['ten_dang_nhap'] ?? 'admin') ?></span>
           </div>
-          <a href="/" title="Xem trang web" aria-label="Xem trang web" class="sidebar-pill bg-card-bg hover:bg-common-tint text-ink-primary w-full px-4 py-2.5 rounded-full font-label text-label-md inline-flex items-center justify-center gap-2 shadow-md transition-colors">
+          <a href="/" title="Xem trang web" aria-label="Xem trang web" class="sidebar-pill bg-card-bg hover:bg-common-tint text-ink-primary w-full px-4 py-2.5 rounded-full font-section text-label-md inline-flex items-center justify-center gap-2 shadow-md transition-colors">
             <span class="material-symbols-outlined text-card-title shrink-0" aria-hidden="true">public</span>
             <span data-sidebar-label class="whitespace-nowrap">Xem trang web</span>
           </a>
           <form action="/admin/logout" method="post">
             <?= csrf_field() ?>
-            <button type="submit" title="Đăng xuất" aria-label="Đăng xuất" class="sidebar-pill bg-card-bg hover:bg-common-tint text-ink-primary w-full px-4 py-2.5 rounded-full font-label text-label-md inline-flex items-center justify-center gap-2 shadow-md transition-colors">
+            <button type="submit" title="Đăng xuất" aria-label="Đăng xuất" class="sidebar-pill bg-card-bg hover:bg-common-tint text-ink-primary w-full px-4 py-2.5 rounded-full font-section text-label-md inline-flex items-center justify-center gap-2 shadow-md transition-colors">
               <span class="material-symbols-outlined text-card-title shrink-0" aria-hidden="true">logout</span>
               <span data-sidebar-label class="whitespace-nowrap">Đăng xuất</span>
             </button>
@@ -92,7 +92,7 @@ $navClass = static fn (bool $active): string => $active
     <div class="flex-1 flex flex-col min-w-0">
       <?php require __DIR__ . '/../partials/flash.php'; ?>
       <main class="flex-1 px-4 md:px-8 py-6 flex flex-col gap-4">
-        <div class="w-full max-w-6xl mx-auto flex flex-col gap-4">
+        <div class="w-full flex flex-col gap-4">
           <?= $content ?>
         </div>
       </main>

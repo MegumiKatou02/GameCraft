@@ -40,12 +40,12 @@ $renderNav = static function (string $wrapperClass, string $attrs, string $label
     ob_start(); ?>
 <nav aria-label="<?= e($label) ?>" <?= $attrs ?> class="<?= $wrapperClass ?>">
   <?php if ($page > 1): ?>
-    <a href="<?= e($link($page - 1)) ?>" class="bg-card-bg border border-line-soft hover:bg-common-tint hover:border-emerald-action/50 text-ink-primary px-3 sm:px-3.5 py-1.5 rounded-lg font-label text-label-md inline-flex items-center gap-2 transition-colors">
+    <a href="<?= e($link($page - 1)) ?>" class="bg-card-bg border border-line-soft hover:bg-common-tint hover:border-emerald-action/50 text-ink-primary px-3 sm:px-3.5 py-1.5 rounded-lg font-section text-label-md inline-flex items-center gap-2 transition-colors">
       <span class="material-symbols-outlined text-card-title" aria-hidden="true">arrow_back</span>
       <span class="hidden sm:inline">Trang trước</span>
     </a>
   <?php else: ?>
-    <span class="bg-page-bg border border-line-soft text-ink-secondary px-3 sm:px-3.5 py-1.5 rounded-lg font-label text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
+    <span class="bg-page-bg border border-line-soft text-ink-secondary px-3 sm:px-3.5 py-1.5 rounded-lg font-section text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
       <span class="material-symbols-outlined text-card-title" aria-hidden="true">arrow_back</span>
       <span class="hidden sm:inline">Trang trước</span>
     </span>
@@ -59,19 +59,19 @@ $renderNav = static function (string $wrapperClass, string $attrs, string $label
           <label class="sr-only" for="<?= e($jumpId) ?>-<?= (int) $i ?>">Số trang muốn chuyển tới</label>
           <input id="<?= e($jumpId) ?>-<?= (int) $i ?>" name="page" type="text" inputmode="numeric" pattern="[0-9]*"
                  maxlength="<?= $pagesLength ?>" placeholder="…" autocomplete="off" aria-label="Nhập số trang" data-page-jump
-                 class="pagination-jump w-full bg-transparent border-0 text-center font-mono text-mono tabular-nums text-ink-secondary caret-current placeholder:text-ink-secondary focus:outline-none focus:ring-0">
+                 class="pagination-jump w-full bg-transparent border-0 text-center font-section text-mono tabular-nums text-ink-secondary caret-current placeholder:text-ink-secondary focus:outline-none focus:ring-0">
           <?= $jumpHidden ?>
         </form>
       <?php elseif ($p === $page): ?>
-        <span aria-current="page" class="bg-emerald-action text-white w-8 h-8 rounded-full inline-flex items-center justify-center font-mono text-mono tabular-nums shadow-sm"><?= $p ?></span>
+        <span aria-current="page" class="bg-emerald-action text-white w-8 h-8 rounded-full inline-flex items-center justify-center font-section text-mono tabular-nums shadow-sm"><?= $p ?></span>
       <?php else: ?>
-        <a href="<?= e($link($p)) ?>" class="w-8 h-8 rounded-full inline-flex items-center justify-center font-mono text-mono tabular-nums text-ink-secondary hover:text-ink-primary hover:bg-common-tint transition-colors"><?= $p ?></a>
+        <a href="<?= e($link($p)) ?>" class="w-8 h-8 rounded-full inline-flex items-center justify-center font-section text-mono tabular-nums text-ink-secondary hover:text-ink-primary hover:bg-common-tint transition-colors"><?= $p ?></a>
       <?php endif; ?>
     <?php endforeach; ?>
   </div>
 
   <!-- Màn hình hẹp: không đủ chỗ cho dải số, cho nhập thẳng số trang. -->
-  <form action="<?= e($basePath) ?>" method="get" class="sm:hidden inline-flex items-center gap-1.5 font-mono text-mono tabular-nums text-ink-secondary">
+  <form action="<?= e($basePath) ?>" method="get" class="sm:hidden inline-flex items-center gap-1.5 font-section text-mono tabular-nums text-ink-secondary">
     <label class="sr-only" for="<?= e($jumpId) ?>-mobile">Số trang muốn chuyển tới</label>
     <span>Trang</span>
     <input id="<?= e($jumpId) ?>-mobile" name="page" type="text" inputmode="numeric" pattern="[0-9]*"
@@ -82,12 +82,12 @@ $renderNav = static function (string $wrapperClass, string $attrs, string $label
   </form>
 
   <?php if ($page < $pages): ?>
-    <a href="<?= e($link($page + 1)) ?>" class="bg-card-bg border border-line-soft hover:bg-common-tint hover:border-emerald-action/50 text-ink-primary px-3 sm:px-3.5 py-1.5 rounded-lg font-label text-label-md inline-flex items-center gap-2 transition-colors">
+    <a href="<?= e($link($page + 1)) ?>" class="bg-card-bg border border-line-soft hover:bg-common-tint hover:border-emerald-action/50 text-ink-primary px-3 sm:px-3.5 py-1.5 rounded-lg font-section text-label-md inline-flex items-center gap-2 transition-colors">
       <span class="hidden sm:inline">Trang sau</span>
       <span class="material-symbols-outlined text-card-title" aria-hidden="true">arrow_forward</span>
     </a>
   <?php else: ?>
-    <span class="bg-page-bg border border-line-soft text-ink-secondary px-3 sm:px-3.5 py-1.5 rounded-lg font-label text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
+    <span class="bg-page-bg border border-line-soft text-ink-secondary px-3 sm:px-3.5 py-1.5 rounded-lg font-section text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
       <span class="hidden sm:inline">Trang sau</span>
       <span class="material-symbols-outlined text-card-title" aria-hidden="true">arrow_forward</span>
     </span>

@@ -17,7 +17,7 @@ $recipeId = (int) $recipe['ma_ct'];
   </a>
 
   <div class="flex flex-col gap-0.5">
-    <h3 class="font-section text-body-lg font-bold text-ink-primary leading-snug">
+    <h3 class="font-section text-body-lg font-bold text-ink-primary leading-6">
       <a href="/recipes/<?= $recipeId ?>" class="hover:text-emerald-action transition-colors"><?= e($recipe['ten_vp']) ?></a>
     </h3>
     <p class="font-body text-label-md text-ink-secondary"><?= e($recipe['category_label']) ?></p>

@@ -61,18 +61,22 @@ globalThis.tailwind.config = {
         'page-margin': '32px',
       },
       fontFamily: {
-        'hero': ['"Pixelify Sans"', 'sans-serif'],
-        'section': ['"Pixelify Sans"', 'sans-serif'],
-        'title': ['"Pixelify Sans"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
+        // Font Minecraft (khai báo @font-face ở app.css) CHỈ dùng cho tiêu đề
+        // và tên vật phẩm: hero/section/title. Toàn bộ phần còn lại — nội dung,
+        // nhãn, ô nhập, thống kê, dropdown — dùng font thường (Inter).
+        'sans': ['"Inter"', 'system-ui', 'sans-serif'],
+        'hero': ['"Minecraft"', 'sans-serif'],
+        'section': ['"Minecraft"', 'sans-serif'],
+        'title': ['"Minecraft"', 'sans-serif'],
+        'body': ['"Inter"', 'system-ui', 'sans-serif'],
+        'label': ['"Inter"', 'system-ui', 'sans-serif'],
         'mono': ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
-        'hero': ['44px', { lineHeight: '50px', letterSpacing: '-0.01em', fontWeight: '700' }],
-        'hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '700' }],
-        'section': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
-        'card-title': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '700' }],
+        'hero': ['44px', { lineHeight: '60px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'hero-mobile': ['32px', { lineHeight: '46px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'section': ['24px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'card-title': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '700' }],
         'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
         'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
         'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
@@ -95,7 +99,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Pixelify+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
 <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 <?php /* ?v=filemtime để trình duyệt lấy CSS mới mỗi khi file thay đổi (Apache không gửi Cache-Control). */ ?>

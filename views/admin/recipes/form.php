@@ -66,7 +66,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
-          <label<?= $isEdit ? '' : ' for="recipe-output"' ?> class="font-label text-label-md text-ink-primary">Vật phẩm đầu ra <span class="text-danger-ink">*</span></label>
+          <label<?= $isEdit ? '' : ' for="recipe-output"' ?> class="font-section text-label-md text-ink-primary">Vật phẩm đầu ra <span class="text-danger-ink">*</span></label>
           <?php if (!$canPickOutput): ?>
             <?php // Mọi vật phẩm đều đã có công thức: không còn gì để tạo mới. ?>
             <div class="flex items-start gap-2.5 bg-emerald-tint border border-line-soft rounded-xl px-4 py-3 text-emerald-ink">
@@ -106,7 +106,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label for="recipe-qty" class="font-label text-label-md text-ink-primary">Số lượng tạo ra <span class="text-danger-ink">*</span></label>
+          <label for="recipe-qty" class="font-section text-label-md text-ink-primary">Số lượng tạo ra <span class="text-danger-ink">*</span></label>
           <input id="recipe-qty" name="so_luong_tao" type="number" min="1" max="999" value="<?= e($qty) ?>" required class="w-full bg-page-bg border border-line-soft text-ink-primary px-4 py-2.5 rounded-xl font-mono text-mono tabular-nums focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
           <?php if ($err = error_for('so_luong_tao')): ?>
             <span class="text-danger-ink font-label text-label-sm"><?= e($err) ?></span>
@@ -115,7 +115,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
       </div>
 
       <div class="lg:col-span-7 flex flex-col gap-1.5">
-        <label for="recipe-guide" class="font-label text-label-md text-ink-primary">Hướng dẫn chế tạo</label>
+        <label for="recipe-guide" class="font-section text-label-md text-ink-primary">Hướng dẫn chế tạo</label>
         <textarea id="recipe-guide" name="ghi_chu" rows="5" placeholder="Ví dụ: Đặt 2 Thỏi Sắt và 1 Ván Gỗ vào bàn chế tạo..." class="w-full bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary px-4 py-2.5 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint"><?= e($guide) ?></textarea>
       </div>
     </div>
@@ -136,9 +136,9 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
           <table class="w-full border-collapse text-left">
             <thead class="bg-table-alt border-b border-line-soft">
               <tr>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wide text-ink-secondary">Nguyên liệu</th>
-                <th scope="col" class="px-4 py-3 w-28 font-label text-label-sm uppercase tracking-wide text-ink-secondary">Số lượng</th>
-                <th scope="col" class="px-4 py-3 w-36 font-label text-label-sm uppercase tracking-wide text-ink-secondary">Vị trí</th>
+                <th scope="col" class="px-4 py-3 font-section text-label-sm uppercase tracking-wide text-ink-secondary">Nguyên liệu</th>
+                <th scope="col" class="px-4 py-3 w-28 font-section text-label-sm uppercase tracking-wide text-ink-secondary">Số lượng</th>
+                <th scope="col" class="px-4 py-3 w-36 font-section text-label-sm uppercase tracking-wide text-ink-secondary">Vị trí</th>
               </tr>
             </thead>
             <tbody data-ingredient-summary>
@@ -153,7 +153,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
                   <tr class="border-b border-line-soft last:border-0">
                     <td class="px-4 py-3">
                       <img src="<?= e($line['image_url']) ?>" alt="<?= e($line['ten_vp']) ?>" class="w-8 h-8 rounded-lg object-cover border border-line-soft inline-block align-middle mr-2">
-                      <span class="font-label text-label-md text-ink-primary align-middle"><?= e($line['ten_vp']) ?></span>
+                      <span class="font-section text-label-md text-ink-primary align-middle"><?= e($line['ten_vp']) ?></span>
                     </td>
                     <td class="px-4 py-3">
                       <span class="font-mono text-mono tabular-nums text-ink-primary bg-common-tint px-2.5 py-1 rounded-full">×<?= (int) $line['so_luong'] ?></span>
@@ -261,15 +261,15 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
   </div>
 
   <div class="flex items-center justify-end gap-3">
-    <a href="/admin/recipes" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-6 py-2.5 rounded-xl font-label text-label-md shadow-sm transition-colors">Hủy</a>
+    <a href="/admin/recipes" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-6 py-2.5 rounded-xl font-section text-label-md shadow-sm transition-colors">Hủy</a>
     <?php if ($canPickOutput): ?>
-      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-xl font-label text-label-md inline-flex items-center gap-2 shadow-sm transition-colors">
+      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-xl font-section text-label-md inline-flex items-center gap-2 shadow-sm transition-colors">
         <span class="material-symbols-outlined text-card-title" aria-hidden="true">check</span>
         <span>Lưu công thức</span>
       </button>
     <?php else: ?>
       <?php // Không còn vật phẩm nào chưa có công thức: chặn lưu để khỏi lỗi khó hiểu. ?>
-      <button type="button" disabled title="Không còn vật phẩm nào chưa có công thức" class="bg-common-tint border border-line-soft text-ink-secondary px-6 py-2.5 rounded-xl font-label text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
+      <button type="button" disabled title="Không còn vật phẩm nào chưa có công thức" class="bg-common-tint border border-line-soft text-ink-secondary px-6 py-2.5 rounded-xl font-section text-label-md inline-flex items-center gap-2 cursor-not-allowed opacity-70">
         <span class="material-symbols-outlined text-card-title" aria-hidden="true">check</span>
         <span>Lưu công thức</span>
       </button>
@@ -391,7 +391,7 @@ $fallbackImage = '/assets/img/items/crafting_table.png';
       img.className = 'w-8 h-8 rounded-lg object-cover border border-line-soft inline-block align-middle mr-2';
       tdItem.appendChild(img);
       var name = document.createElement('span');
-      name.className = 'font-label text-label-md text-ink-primary align-middle';
+      name.className = 'font-section text-label-md text-ink-primary align-middle';
       name.textContent = row.name;
       tdItem.appendChild(name);
 

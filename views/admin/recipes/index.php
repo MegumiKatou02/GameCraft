@@ -15,7 +15,7 @@ $baseQuery = array_filter([
 ?>
 <div class="flex items-center justify-between gap-4">
   <h1 class="font-section text-section text-ink-primary">Quản lý công thức</h1>
-  <a href="/admin/recipes/create" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2.5 rounded-full font-label text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
+  <a href="/admin/recipes/create" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2.5 rounded-full font-section text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
     + Thêm công thức
   </a>
 </div>
@@ -23,11 +23,11 @@ $baseQuery = array_filter([
 <section class="bg-card-bg border border-line-soft rounded-2xl shadow-sm p-5">
   <form action="/admin/recipes" method="get" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
     <div class="md:col-span-7 flex flex-col gap-1.5">
-      <label for="recipe-search" class="font-label text-label-sm text-ink-secondary">Tìm theo tên vật phẩm đầu ra</label>
+      <label for="recipe-search" class="font-section text-label-sm text-ink-secondary">Từ khóa</label>
       <input id="recipe-search" type="search" name="q" value="<?= e($filters['keyword']) ?>" placeholder="Nhập tên vật phẩm đầu ra..." class="bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
     </div>
     <div class="md:col-span-4 flex flex-col gap-1.5">
-      <label for="recipe-filter-cat" class="font-label text-label-sm text-ink-secondary">Loại vật phẩm đầu ra</label>
+      <label for="recipe-filter-cat" class="font-section text-label-sm text-ink-secondary">Loại vật phẩm đầu ra</label>
       <select id="recipe-filter-cat" name="loai" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả loại</option>
         <?php foreach ($categories as $cat): ?>
@@ -36,7 +36,7 @@ $baseQuery = array_filter([
       </select>
     </div>
     <div class="md:col-span-1">
-      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full px-3 py-2 rounded-xl font-label text-label-md shadow-sm transition-colors" aria-label="Tìm">
+      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full px-3 py-2 rounded-xl font-section text-label-md shadow-sm transition-colors" aria-label="Tìm">
         <span class="material-symbols-outlined text-card-title align-middle" aria-hidden="true">search</span>
       </button>
     </div>
@@ -44,7 +44,7 @@ $baseQuery = array_filter([
 </section>
 
 <p class="font-body text-body-md text-ink-secondary">
-  Tổng <span class="font-label text-ink-primary"><?= (int) $total ?></span> công thức · Trang <?= (int) $page ?> / <?= (int) $pages ?>
+  Tổng <span class="font-body text-ink-primary"><?= (int) $total ?></span> công thức · Trang <?= (int) $page ?> / <?= (int) $pages ?>
 </p>
 
 <section class="overflow-hidden border border-line-soft rounded-2xl bg-card-bg shadow-sm">
@@ -52,11 +52,11 @@ $baseQuery = array_filter([
     <table class="w-full border-collapse text-left">
       <thead class="bg-table-alt border-b border-line-soft">
         <tr>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Vật phẩm đầu ra</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Số lượng tạo</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Số dòng nguyên liệu</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Ngày cập nhật</th>
-          <th scope="col" class="px-5 py-3.5 text-right font-label text-label-md text-ink-primary">Thao tác</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Vật phẩm đầu ra</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Số lượng tạo</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Số dòng nguyên liệu</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Ngày cập nhật</th>
+          <th scope="col" class="px-5 py-3.5 text-right font-section text-label-md text-ink-primary">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -76,8 +76,8 @@ $baseQuery = array_filter([
             <td class="px-5 py-3.5"><span class="font-mono text-mono tabular-nums text-ink-secondary"><?= e(vn_date($recipe['ngay_cap_nhat'], false)) ?></span></td>
             <td class="px-5 py-3.5">
               <div class="flex items-center justify-end gap-2">
-                <a href="/admin/recipes/<?= (int) $recipe['ma_ct'] ?>/edit" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Sửa</a>
-                <button type="button" data-dialog-open="delete-recipe-<?= (int) $recipe['ma_ct'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Xóa</button>
+                <a href="/admin/recipes/<?= (int) $recipe['ma_ct'] ?>/edit" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Sửa</a>
+                <button type="button" data-dialog-open="delete-recipe-<?= (int) $recipe['ma_ct'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Xóa</button>
               </div>
 
               <div id="delete-recipe-<?= (int) $recipe['ma_ct'] ?>" role="dialog" aria-modal="true" aria-labelledby="delete-recipe-<?= (int) $recipe['ma_ct'] ?>-title" hidden
@@ -101,10 +101,10 @@ $baseQuery = array_filter([
                     Xóa công thức chế tạo <strong class="text-ink-primary font-semibold"><?= e($recipe['ten_vp']) ?></strong>? Vật phẩm đầu ra vẫn tồn tại, chỉ mất công thức.
                   </p>
                   <div class="flex items-center justify-end gap-3 pt-1">
-                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-label text-label-md transition-colors">Hủy</button>
+                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-section text-label-md transition-colors">Hủy</button>
                     <form action="/admin/recipes/<?= (int) $recipe['ma_ct'] ?>/delete" method="post" class="inline">
                       <?= csrf_field() ?>
-                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-label text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-section text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
                         <span class="material-symbols-outlined text-card-title" aria-hidden="true">delete</span>
                         <span>Xóa công thức</span>
                       </button>

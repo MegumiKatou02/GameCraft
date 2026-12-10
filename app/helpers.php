@@ -24,7 +24,11 @@ if (!function_exists('config')) {
         static $config = null;
 
         if ($config === null) {
-            $config = require BASE_PATH . '/config/config.php';
+            // Chạy trong closure riêng: file config có biến $config/$key/$value
+            // riêng, không được phép ghi đè biến của hàm này.
+            $config = (static function (string $file): mixed {
+                return require $file;
+            })(BASE_PATH . '/config/config.php');
         }
 
         if ($key === '') {

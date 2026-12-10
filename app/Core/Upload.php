@@ -60,6 +60,10 @@ final class Upload
             return ['filename' => null, 'error' => 'Tệp đã chọn không phải ảnh hợp lệ.'];
         }
 
+        if ($dir === '') {
+            return ['filename' => null, 'error' => 'Cấu hình thư mục lưu ảnh chưa hợp lệ.'];
+        }
+
         if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
             return ['filename' => null, 'error' => 'Không thể tạo thư mục lưu ảnh.'];
         }

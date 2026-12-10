@@ -15,14 +15,14 @@ $nameErr = error_for('ten_loai');
   <form action="<?= $editing ? '/admin/categories/' . (int) $editing['ma_loai'] : '/admin/categories' ?>" method="post" class="flex flex-col sm:flex-row gap-3 items-start sm:items-end">
     <?= csrf_field() ?>
     <div class="flex-1 flex flex-col gap-1.5 w-full">
-      <label for="cat-name-input" class="font-label text-label-md text-ink-primary">Tên loại vật phẩm <span class="text-danger-ink">*</span></label>
+      <label for="cat-name-input" class="font-section text-label-md text-ink-primary">Tên loại vật phẩm <span class="text-danger-ink">*</span></label>
       <input id="cat-name-input" name="ten_loai" type="text" value="<?= e($editing ? trim($editing['ten_loai']) : old('ten_loai')) ?>" placeholder="Ví dụ: Vũ khí, Trang bị, Nguyên liệu..." class="bg-page-bg border <?= $nameErr ? 'border-danger-action' : 'border-line-soft' ?> text-ink-primary px-4 py-2.5 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
     </div>
     <div class="flex items-center gap-2">
       <?php if ($editing): ?>
-        <a href="/admin/categories" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-4 py-2.5 rounded-full font-label text-label-md transition-colors">Hủy</a>
+        <a href="/admin/categories" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-4 py-2.5 rounded-full font-section text-label-md transition-colors">Hủy</a>
       <?php endif; ?>
-      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-label text-label-md shrink-0 shadow-sm transition-colors">
+      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-section text-label-md shrink-0 shadow-sm transition-colors">
         <?= $editing ? 'Lưu' : '+ Thêm loại' ?>
       </button>
     </div>
@@ -43,11 +43,11 @@ $nameErr = error_for('ten_loai');
     <table class="w-full border-collapse text-left">
       <thead class="bg-table-alt border-b border-line-soft">
         <tr>
-          <th scope="col" class="px-5 py-3.5 w-28 font-label text-label-md text-ink-primary">Mã loại</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Tên hiển thị</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Slug</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Số vật phẩm</th>
-          <th scope="col" class="px-5 py-3.5 text-right font-label text-label-md text-ink-primary">Thao tác</th>
+          <th scope="col" class="px-5 py-3.5 w-28 font-section text-label-md text-ink-primary">Mã loại</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Tên hiển thị</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Slug</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Số vật phẩm</th>
+          <th scope="col" class="px-5 py-3.5 text-right font-section text-label-md text-ink-primary">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -59,11 +59,11 @@ $nameErr = error_for('ten_loai');
             <td class="px-5 py-3.5"><span class="font-body text-body-md tabular-nums text-ink-secondary"><?= (int) $cat['so_vat_pham'] ?> vật phẩm</span></td>
             <td class="px-5 py-3.5">
               <div class="flex items-center justify-end gap-2">
-                <a href="/admin/categories?edit=<?= (int) $cat['ma_loai'] ?>" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Sửa</a>
+                <a href="/admin/categories?edit=<?= (int) $cat['ma_loai'] ?>" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Sửa</a>
                 <?php if ((int) $cat['so_vat_pham'] > 0): ?>
-                  <button type="button" disabled title="Không thể xóa vì đang có vật phẩm" class="border border-line-soft bg-common-tint text-ink-secondary px-3 py-1.5 rounded-lg font-label text-label-sm cursor-not-allowed">Xóa</button>
+                  <button type="button" disabled title="Không thể xóa vì đang có vật phẩm" class="border border-line-soft bg-common-tint text-ink-secondary px-3 py-1.5 rounded-lg font-section text-label-sm cursor-not-allowed">Xóa</button>
                 <?php else: ?>
-                  <button type="button" data-dialog-open="delete-cat-<?= (int) $cat['ma_loai'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Xóa</button>
+                  <button type="button" data-dialog-open="delete-cat-<?= (int) $cat['ma_loai'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Xóa</button>
                 <?php endif; ?>
               </div>
 
@@ -75,10 +75,10 @@ $nameErr = error_for('ten_loai');
                     Xóa loại <strong class="text-ink-primary font-semibold"><?= e($cat['label']) ?></strong>? Thao tác này không thể hoàn tác.
                   </p>
                   <div class="flex items-center justify-end gap-3">
-                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-label text-label-md transition-colors">Hủy</button>
+                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-section text-label-md transition-colors">Hủy</button>
                     <form action="/admin/categories/<?= (int) $cat['ma_loai'] ?>/delete" method="post" class="inline">
                       <?= csrf_field() ?>
-                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-label text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-section text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
                         <span class="material-symbols-outlined text-card-title" aria-hidden="true">delete</span>
                         <span>Xóa</span>
                       </button>

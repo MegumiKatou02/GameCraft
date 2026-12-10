@@ -18,12 +18,12 @@
     <?= csrf_field() ?>
 
     <div class="flex flex-col gap-1.5">
-      <label for="login-username" class="font-label text-label-md text-ink-primary">Tên đăng nhập</label>
+      <label for="login-username" class="font-section text-label-md text-ink-primary">Tên đăng nhập</label>
       <input id="login-username" name="ten_dang_nhap" type="text" value="<?= old('ten_dang_nhap') ?>" autocomplete="username" required class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2.5 rounded-xl font-body text-body-lg focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
     </div>
 
     <div class="flex flex-col gap-1.5">
-      <label for="login-password" class="font-label text-label-md text-ink-primary">Mật khẩu</label>
+      <label for="login-password" class="font-section text-label-md text-ink-primary">Mật khẩu</label>
       <div class="relative flex items-center">
         <input id="login-password" name="mat_khau" type="password" autocomplete="current-password" required class="bg-page-bg border border-line-soft text-ink-primary pl-4 pr-12 py-2.5 rounded-xl font-body text-body-lg w-full focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <button type="button" data-toggle-password aria-label="Hiện mật khẩu" class="absolute right-2.5 p-1.5 text-ink-secondary hover:text-ink-primary transition-colors">
@@ -32,7 +32,7 @@
       </div>
     </div>
 
-    <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full py-3 px-6 rounded-full font-label text-label-md mt-2 shadow-sm transition-colors">
+    <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full py-3 px-6 rounded-full font-section text-label-md mt-2 shadow-sm transition-colors">
       Đăng nhập
     </button>
   </form>
