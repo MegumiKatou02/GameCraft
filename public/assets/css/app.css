@@ -6,6 +6,28 @@
  * biểu thức utility không diễn đạt được.
  */
 
+/* ---------- Font Minecraft dùng cho toàn bộ website ---------- */
+@font-face {
+    font-family: "Minecraft";
+    src: url("/assets/fonts/minecraft_font.otf") format("opentype");
+    font-weight: 100 900;          /* font chỉ có một độ đậm, khai báo dải để mọi class font-weight đều dùng nó */
+    font-style: normal;
+    font-display: swap;
+    /* Glyph của font pixel cao và rộng hơn Inter ở cùng cỡ px (dấu tiếng Việt
+     * chiếm gần 1.55em). Thu nhỏ 12% để cùng cỡ chữ trông cân với Inter và
+     * đỡ bí trong nút/thẻ, mà không phải sửa từng token font-size. */
+    size-adjust: 88%;
+}
+
+/* Font pixel chỉ có một độ đậm và không có bản nghiêng: tắt giả lập in đậm
+ * cho riêng các thành phần dùng font Minecraft để nét chữ không bị nhoè.
+ * Phần text thường (Inter) vẫn giữ in đậm / in nghiêng thật. */
+.font-hero,
+.font-section,
+.font-title {
+    font-synthesis: none;
+}
+
 /* ---------- Minecraft 3x3 crafting GUI (MH04 / MH09) ---------- */
 .mc-gui-panel {
     background-color: #C6C6C6;

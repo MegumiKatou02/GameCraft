@@ -7,7 +7,7 @@
  */
 $r = $item['rarity_class'];
 ?>
-<div class="max-w-6xl w-full mx-auto px-4 md:px-8 py-5 flex flex-col gap-5">
+<div class="w-full px-4 md:px-[12.5rem] py-5 flex flex-col gap-5">
 
   <!-- Breadcrumb -->
   <nav aria-label="Đường dẫn" class="flex items-center gap-2 font-body text-body-md text-ink-secondary">
@@ -15,7 +15,7 @@ $r = $item['rarity_class'];
     <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
     <a href="/items" class="hover:text-emerald-action transition-colors">Vật phẩm</a>
     <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
-    <span class="text-ink-primary font-label"><?= e($item['ten_vp']) ?></span>
+    <span class="text-ink-primary font-section"><?= e($item['ten_vp']) ?></span>
   </nav>
 
   <!-- Panel chi tiết 2 cột -->
@@ -34,23 +34,23 @@ $r = $item['rarity_class'];
 
       <dl class="grid grid-cols-2 gap-6 border-y border-line-soft py-4">
         <div class="flex flex-col gap-1">
-          <dt class="font-label text-label-sm text-ink-secondary">Loại</dt>
-          <dd class="font-section text-card-title text-ink-primary"><?= e($item['category_label']) ?></dd>
+          <dt class="font-section text-label-sm text-ink-secondary">Loại</dt>
+          <dd class="font-body text-card-title text-ink-primary"><?= e($item['category_label']) ?></dd>
         </div>
         <div class="flex flex-col gap-1">
-          <dt class="font-label text-label-sm text-ink-secondary">Ngày cập nhật</dt>
+          <dt class="font-section text-label-sm text-ink-secondary">Ngày cập nhật</dt>
           <dd class="font-mono text-mono text-ink-primary tabular-nums"><?= e(vn_date($item['ngay_cap_nhat'])) ?></dd>
         </div>
       </dl>
 
       <div class="flex flex-col gap-1.5">
-        <h2 class="font-label text-label-md text-ink-secondary">Mô tả</h2>
+        <h2 class="font-section text-label-md text-ink-secondary">Mô tả</h2>
         <p class="font-body text-body-lg text-ink-primary max-w-prose"><?= e($item['mo_ta'] ?: 'Chưa có mô tả cho vật phẩm này.') ?></p>
       </div>
 
       <?php if ($recipe): ?>
         <div class="pt-1">
-          <a href="/recipes/<?= (int) $recipe['ma_ct'] ?>" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-3 rounded-full font-label text-label-md inline-flex items-center gap-2.5 shadow-sm transition-colors">
+          <a href="/recipes/<?= (int) $recipe['ma_ct'] ?>" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-3 rounded-full font-section text-label-md inline-flex items-center gap-2.5 shadow-sm transition-colors">
             <span class="material-symbols-outlined text-card-title" aria-hidden="true">menu_book</span>
             <span>Xem công thức chế tạo</span>
           </a>
@@ -69,9 +69,9 @@ $r = $item['rarity_class'];
         <table class="w-full border-collapse text-left">
           <thead class="bg-table-alt border-b border-line-soft">
             <tr>
-              <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Hình ảnh</th>
-              <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Tên nguyên liệu</th>
-              <th scope="col" class="px-5 py-3.5 text-right font-label text-label-md text-ink-primary">Số lượng</th>
+              <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Hình ảnh</th>
+              <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Tên nguyên liệu</th>
+              <th scope="col" class="px-5 py-3.5 text-right font-section text-label-md text-ink-primary">Số lượng</th>
             </tr>
           </thead>
           <tbody>
@@ -81,7 +81,7 @@ $r = $item['rarity_class'];
                   <img src="<?= e(item_image($line['hinh_anh'] ?? null)) ?>" alt="<?= e($line['ten_vp']) ?>" class="w-10 h-10 rounded-lg object-cover">
                 </td>
                 <td class="px-5 py-3.5">
-                  <a href="/items/<?= (int) $line['ma_vp'] ?>" class="font-label text-label-md text-emerald-action hover:underline"><?= e($line['ten_vp']) ?></a>
+                  <a href="/items/<?= (int) $line['ma_vp'] ?>" class="font-section text-label-md text-emerald-action hover:underline"><?= e($line['ten_vp']) ?></a>
                 </td>
                 <td class="px-5 py-3.5 text-right">
                   <span class="font-mono text-mono tabular-nums text-ink-primary bg-common-tint px-2.5 py-1 rounded-full">×<?= (int) $line['tong_so_luong'] ?></span>

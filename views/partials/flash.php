@@ -1,6 +1,6 @@
 <?php /** @var array<int, array{type?: string, message: string}> $flashes */ ?>
 <?php if (!empty($flashes)): ?>
-  <div class="max-w-6xl w-full mx-auto px-4 md:px-8 pt-4 flex flex-col gap-2" role="status" aria-live="polite">
+  <div class="w-full px-4 md:px-8 pt-4 flex flex-col gap-2" role="status" aria-live="polite">
     <?php foreach ($flashes as $flash): ?>
       <?php
       $ok = ($flash['type'] ?? 'success') === 'success';

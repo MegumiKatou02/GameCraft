@@ -29,7 +29,7 @@ $nameErr = error_for('ten_vp');
     <!-- Cột trái -->
     <div class="lg:col-span-7 flex flex-col gap-4">
       <div class="flex flex-col gap-1.5">
-        <label for="item-name" class="font-label text-label-md text-ink-primary">Tên vật phẩm <span class="text-danger-ink">*</span></label>
+        <label for="item-name" class="font-section text-label-md text-ink-primary">Tên vật phẩm <span class="text-danger-ink">*</span></label>
         <div class="relative">
           <span class="material-symbols-outlined text-card-title <?= $nameErr ? 'text-danger-ink' : 'text-ink-secondary' ?> absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">sell</span>
           <input id="item-name" name="ten_vp" type="text" value="<?= e($name) ?>" placeholder="Nhập tên vật phẩm"
@@ -46,7 +46,7 @@ $nameErr = error_for('ten_vp');
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="flex flex-col gap-1.5">
-          <label for="item-category" class="font-label text-label-md text-ink-primary">Loại vật phẩm <span class="text-danger-ink">*</span></label>
+          <label for="item-category" class="font-section text-label-md text-ink-primary">Loại vật phẩm <span class="text-danger-ink">*</span></label>
           <select id="item-category" name="ma_loai" required class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
             <?php foreach ($categories as $cat): ?>
               <option value="<?= (int) $cat['ma_loai'] ?>" <?= $catId === $cat['ma_loai'] ? 'selected' : '' ?>><?= e($cat['label']) ?></option>
@@ -58,7 +58,7 @@ $nameErr = error_for('ten_vp');
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label for="item-rarity" class="font-label text-label-md text-ink-primary">Độ hiếm</label>
+          <label for="item-rarity" class="font-section text-label-md text-ink-primary">Độ hiếm</label>
           <select id="item-rarity" name="do_hiem" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
             <?php foreach ($rarities as $value => $label): ?>
               <option value="<?= e($value) ?>" <?= $rarity === $value ? 'selected' : '' ?>><?= e($label) ?></option>
@@ -68,7 +68,7 @@ $nameErr = error_for('ten_vp');
       </div>
 
       <div class="flex flex-col gap-1.5 flex-1">
-        <label for="item-desc" class="font-label text-label-md text-ink-primary">Mô tả</label>
+        <label for="item-desc" class="font-section text-label-md text-ink-primary">Mô tả</label>
         <textarea id="item-desc" name="mo_ta" rows="6" placeholder="Mô tả ngắn về công dụng của vật phẩm" class="flex-1 bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint"><?= e($desc) ?></textarea>
       </div>
     </div>
@@ -76,7 +76,7 @@ $nameErr = error_for('ten_vp');
     <!-- Cột phải: ảnh + trạng thái -->
     <div class="lg:col-span-5 flex flex-col gap-4">
       <div class="flex flex-col gap-1.5 flex-1">
-        <span class="font-label text-label-md text-ink-primary">Hình ảnh</span>
+        <span class="font-section text-label-md text-ink-primary">Hình ảnh</span>
 
         <div class="flex-1 min-h-48 rounded-2xl border-2 border-dashed border-line-soft bg-page-bg p-4 flex flex-col items-center justify-center gap-3 text-center transition-colors"
              data-dropzone>
@@ -88,11 +88,11 @@ $nameErr = error_for('ten_vp');
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" data-upload-pick class="bg-emerald-action hover:bg-emerald-hover text-white px-4 py-2 rounded-xl font-label text-label-sm inline-flex items-center gap-2 shadow-sm transition-colors">
+            <button type="button" data-upload-pick class="bg-emerald-action hover:bg-emerald-hover text-white px-4 py-2 rounded-xl font-section text-label-sm inline-flex items-center gap-2 shadow-sm transition-colors">
               <span class="material-symbols-outlined text-card-title" aria-hidden="true">upload</span>
               <span>Tải ảnh lên</span>
             </button>
-            <button type="button" data-dialog-open="item-image-picker" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-4 py-2 rounded-xl font-label text-label-sm inline-flex items-center gap-2 shadow-sm transition-colors">
+            <button type="button" data-dialog-open="item-image-picker" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-4 py-2 rounded-xl font-section text-label-sm inline-flex items-center gap-2 shadow-sm transition-colors">
               <span class="material-symbols-outlined text-card-title" aria-hidden="true">deployed_code</span>
               <span>Chọn sprite</span>
             </button>
@@ -117,7 +117,7 @@ $nameErr = error_for('ten_vp');
 
       <div class="bg-page-bg border border-line-soft rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
         <div class="flex flex-col gap-0.5">
-          <span class="font-label text-label-md text-ink-primary">Hiển thị trên website</span>
+          <span class="font-section text-label-md text-ink-primary">Hiển thị trên website</span>
           <span class="font-label text-label-sm text-ink-secondary">Tắt để ẩn (hien_thi = 0)</span>
         </div>
         <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -129,8 +129,8 @@ $nameErr = error_for('ten_vp');
   </div>
 
   <div class="flex items-center justify-end gap-3">
-    <a href="/admin/items" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-6 py-2.5 rounded-xl font-label text-label-md shadow-sm transition-colors">Hủy</a>
-    <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-xl font-label text-label-md inline-flex items-center gap-2 shadow-sm transition-colors">
+    <a href="/admin/items" class="bg-card-bg border border-line-soft hover:bg-common-tint text-ink-primary px-6 py-2.5 rounded-xl font-section text-label-md shadow-sm transition-colors">Hủy</a>
+    <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-xl font-section text-label-md inline-flex items-center gap-2 shadow-sm transition-colors">
       <span class="material-symbols-outlined text-card-title" aria-hidden="true">check</span>
       <span>Lưu vật phẩm</span>
     </button>

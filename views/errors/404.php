@@ -40,20 +40,20 @@ $path = $currentPath ?? '';
       <input type="search" name="q" aria-label="Tìm kiếm vật phẩm"
              placeholder="Nhập tên vật phẩm cần tìm..."
              class="flex-1 min-w-0 bg-transparent border-none text-ink-primary placeholder:text-ink-secondary px-2 py-1.5 font-body text-body-md focus:ring-0">
-      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2 rounded-full font-label text-label-md shrink-0 transition-colors">
+      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2 rounded-full font-section text-label-md shrink-0 transition-colors">
         Tìm
       </button>
     </form>
 
     <div class="flex flex-wrap items-center justify-center gap-2.5">
-      <a href="/" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-label text-label-md shadow-sm transition-colors inline-flex items-center gap-2">
+      <a href="/" class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-section text-label-md shadow-sm transition-colors inline-flex items-center gap-2">
         <span class="material-symbols-outlined text-card-title" aria-hidden="true">home</span>
         <span>Về trang chủ</span>
       </a>
-      <a href="/items" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-label text-label-md shadow-sm transition-colors">
+      <a href="/items" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-section text-label-md shadow-sm transition-colors">
         Xem vật phẩm
       </a>
-      <a href="/recipes" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-label text-label-md shadow-sm transition-colors">
+      <a href="/recipes" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-section text-label-md shadow-sm transition-colors">
         Công thức chế tạo
       </a>
     </div>

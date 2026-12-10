@@ -42,11 +42,11 @@ $debugDetail = $debugDetail ?? null;
 
     <div class="flex flex-wrap items-center justify-center gap-2.5">
       <button type="button" onclick="location.reload()"
-              class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-label text-label-md shadow-sm transition-colors inline-flex items-center gap-2">
+              class="bg-emerald-action hover:bg-emerald-hover text-white px-6 py-2.5 rounded-full font-section text-label-md shadow-sm transition-colors inline-flex items-center gap-2">
         <span class="material-symbols-outlined text-card-title" aria-hidden="true">refresh</span>
         <span>Thử lại</span>
       </button>
-      <a href="/" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-label text-label-md shadow-sm transition-colors">
+      <a href="/" class="bg-card-bg border border-line-soft hover:border-emerald-action hover:bg-emerald-tint/40 text-ink-primary px-6 py-2.5 rounded-full font-section text-label-md shadow-sm transition-colors">
         Về trang chủ
       </a>
     </div>
@@ -54,7 +54,7 @@ $debugDetail = $debugDetail ?? null;
 
   <?php if (is_string($debugDetail) && $debugDetail !== ''): ?>
     <details class="bg-ink-primary text-white rounded-2xl shadow-lg overflow-hidden">
-      <summary class="cursor-pointer px-5 py-3.5 font-label text-label-md select-none hover:bg-white/5 transition-colors">
+      <summary class="cursor-pointer px-5 py-3.5 font-section text-label-md select-none hover:bg-white/5 transition-colors">
         Chi tiết lỗi (chỉ hiện khi APP_DEBUG=true)
       </summary>
       <pre class="px-5 pb-4 pt-1 m-0 max-h-80 overflow-auto font-mono text-[12px] leading-relaxed whitespace-pre-wrap break-words"><?= e($debugDetail) ?></pre>

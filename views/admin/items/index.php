@@ -18,7 +18,7 @@ $baseQuery = array_filter([
 ?>
 <div class="flex items-center justify-between gap-4">
   <h1 class="font-section text-section text-ink-primary">Quản lý vật phẩm</h1>
-  <a href="/admin/items/create" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2.5 rounded-full font-label text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
+  <a href="/admin/items/create" class="bg-emerald-action hover:bg-emerald-hover text-white px-5 py-2.5 rounded-full font-section text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
     + Thêm vật phẩm
   </a>
 </div>
@@ -27,11 +27,11 @@ $baseQuery = array_filter([
 <section class="bg-card-bg border border-line-soft rounded-2xl shadow-sm p-5">
   <form action="/admin/items" method="get" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
     <div class="md:col-span-4 flex flex-col gap-1.5">
-      <label for="admin-search-item" class="font-label text-label-sm text-ink-secondary">Tìm tên vật phẩm</label>
+      <label for="admin-search-item" class="font-section text-label-sm text-ink-secondary">Tìm tên vật phẩm</label>
       <input id="admin-search-item" type="search" name="q" value="<?= e($filters['keyword']) ?>" placeholder="Nhập tên vật phẩm..." class="bg-page-bg border border-line-soft text-ink-primary placeholder:text-ink-secondary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
     </div>
     <div class="md:col-span-3 flex flex-col gap-1.5">
-      <label for="admin-filter-cat" class="font-label text-label-sm text-ink-secondary">Loại</label>
+      <label for="admin-filter-cat" class="font-section text-label-sm text-ink-secondary">Loại</label>
       <select id="admin-filter-cat" name="loai" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả loại</option>
         <?php foreach ($categories as $cat): ?>
@@ -40,7 +40,7 @@ $baseQuery = array_filter([
       </select>
     </div>
     <div class="md:col-span-2 flex flex-col gap-1.5">
-      <label for="admin-filter-rarity" class="font-label text-label-sm text-ink-secondary">Độ hiếm</label>
+      <label for="admin-filter-rarity" class="font-section text-label-sm text-ink-secondary">Độ hiếm</label>
       <select id="admin-filter-rarity" name="do_hiem" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả</option>
         <?php foreach ($rarities as $value => $label): ?>
@@ -49,7 +49,7 @@ $baseQuery = array_filter([
       </select>
     </div>
     <div class="md:col-span-2 flex flex-col gap-1.5">
-      <label for="admin-filter-status" class="font-label text-label-sm text-ink-secondary">Trạng thái</label>
+      <label for="admin-filter-status" class="font-section text-label-sm text-ink-secondary">Trạng thái</label>
       <select id="admin-filter-status" name="hien_thi" class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả</option>
         <option value="1" <?= $filters['visible'] === 1 ? 'selected' : '' ?>>Đang hiển thị</option>
@@ -57,7 +57,7 @@ $baseQuery = array_filter([
       </select>
     </div>
     <div class="md:col-span-1">
-      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full px-3 py-2 rounded-xl font-label text-label-md shadow-sm transition-colors" aria-label="Lọc">
+      <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full px-3 py-2 rounded-xl font-section text-label-md shadow-sm transition-colors" aria-label="Lọc">
         <span class="material-symbols-outlined text-card-title align-middle" aria-hidden="true">search</span>
       </button>
     </div>
@@ -65,7 +65,7 @@ $baseQuery = array_filter([
 </section>
 
 <p class="font-body text-body-md text-ink-secondary">
-  Tổng <span class="font-label text-ink-primary"><?= (int) $total ?></span> vật phẩm
+  Tổng <span class="font-body text-ink-primary"><?= (int) $total ?></span> vật phẩm
   · Trang <?= (int) $page ?> / <?= (int) $pages ?>
 </p>
 
@@ -75,12 +75,12 @@ $baseQuery = array_filter([
     <table class="w-full border-collapse text-left">
       <thead class="bg-table-alt border-b border-line-soft">
         <tr>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Vật phẩm</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Loại</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Độ hiếm</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Trạng thái</th>
-          <th scope="col" class="px-5 py-3.5 font-label text-label-md text-ink-primary">Cập nhật</th>
-          <th scope="col" class="px-5 py-3.5 text-right font-label text-label-md text-ink-primary">Thao tác</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Vật phẩm</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Loại</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Độ hiếm</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Trạng thái</th>
+          <th scope="col" class="px-5 py-3.5 font-section text-label-md text-ink-primary">Cập nhật</th>
+          <th scope="col" class="px-5 py-3.5 text-right font-section text-label-md text-ink-primary">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -93,7 +93,7 @@ $baseQuery = array_filter([
               <div class="flex items-center gap-3">
                 <img src="<?= e($item['image_url']) ?>" alt="<?= e($item['ten_vp']) ?>" class="w-10 h-10 object-cover shrink-0">
                 <div class="flex flex-col">
-                  <span class="font-label text-label-md text-ink-primary"><?= e($item['ten_vp']) ?></span>
+                  <span class="font-section text-label-md text-ink-primary"><?= e($item['ten_vp']) ?></span>
                   <span class="font-mono text-label-sm text-ink-secondary">#<?= (int) $item['ma_vp'] ?></span>
                 </div>
               </div>
@@ -116,17 +116,17 @@ $baseQuery = array_filter([
             <td class="px-5 py-3.5"><span class="font-mono text-mono text-ink-secondary tabular-nums"><?= e(vn_date($item['ngay_cap_nhat'], false)) ?></span></td>
             <td class="px-5 py-3.5">
               <div class="flex items-center justify-end gap-2">
-                <a href="/items/<?= (int) $item['ma_vp'] ?>" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Xem</a>
-                <a href="/admin/items/<?= (int) $item['ma_vp'] ?>/edit" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Sửa</a>
+                <a href="/items/<?= (int) $item['ma_vp'] ?>" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Xem</a>
+                <a href="/admin/items/<?= (int) $item['ma_vp'] ?>/edit" class="bg-common-tint hover:bg-line-soft text-ink-primary px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Sửa</a>
 
                 <form action="/admin/items/<?= (int) $item['ma_vp'] ?>/visibility" method="post" class="inline">
                   <?= csrf_field() ?>
-                  <button type="submit" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">
+                  <button type="submit" class="bg-page-bg border border-line-soft hover:bg-common-tint text-ink-primary px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">
                     <?= $item['hien_thi'] ? 'Ẩn' : 'Hiện' ?>
                   </button>
                 </form>
 
-                <button type="button" data-dialog-open="delete-item-<?= (int) $item['ma_vp'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors">Xóa</button>
+                <button type="button" data-dialog-open="delete-item-<?= (int) $item['ma_vp'] ?>" class="bg-danger-tint hover:bg-danger-action hover:text-white text-danger-ink px-3 py-1.5 rounded-lg font-section text-label-sm transition-colors">Xóa</button>
               </div>
 
               <!-- Popup xác nhận xóa (MH06C) -->
@@ -154,10 +154,10 @@ $baseQuery = array_filter([
                   </p>
 
                   <div class="flex items-center justify-end gap-3 pt-1">
-                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-label text-label-md transition-colors">Hủy</button>
+                    <button type="button" data-dialog-close class="bg-common-tint hover:bg-line-soft text-ink-primary px-4 py-2 rounded-full font-section text-label-md transition-colors">Hủy</button>
                     <form action="/admin/items/<?= (int) $item['ma_vp'] ?>/delete" method="post" class="inline">
                       <?= csrf_field() ?>
-                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-label text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                      <button type="submit" class="bg-danger-action hover:bg-danger-ink text-white px-5 py-2 rounded-full font-section text-label-md inline-flex items-center gap-1.5 shadow-sm transition-colors">
                         <span class="material-symbols-outlined text-card-title" aria-hidden="true">delete</span>
                         <span>Xóa vật phẩm</span>
                       </button>

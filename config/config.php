@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-$env = static function (string $key, string $default = ''): string {
-    $value = getenv($key);
+$env = static function (string $envKey, string $default = ''): string {
+    $envValue = getenv($envKey);
 
-    return ($value === false || $value === '') ? $default : $value;
+    return ($envValue === false || $envValue === '') ? $default : $envValue;
 };
 
-$envSet = static function (string $key): bool {
-    $value = getenv($key);
+$envSet = static function (string $envKey): bool {
+    $envValue = getenv($envKey);
 
-    return $value !== false && $value !== '';
+    return $envValue !== false && $envValue !== '';
 };
 
-$config = [
+$settings = [
     'app' => [
         'name'   => $env('APP_NAME', 'GameCraft'),
         'env'    => $env('APP_ENV', 'production'),
@@ -67,13 +67,13 @@ if (is_file($localConfigFile)) {
         ];
 
         foreach ($envKeys as $section => $keys) {
-            foreach ($keys as $key => $envName) {
-                if (array_key_exists($key, $local[$section] ?? []) && !$envSet($envName)) {
-                    $config[$section][$key] = $local[$section][$key];
+            foreach ($keys as $configKey => $envName) {
+                if (array_key_exists($configKey, $local[$section] ?? []) && !$envSet($envName)) {
+                    $settings[$section][$configKey] = $local[$section][$configKey];
                 }
             }
         }
     }
 }
 
-return $config;
+return $settings;
