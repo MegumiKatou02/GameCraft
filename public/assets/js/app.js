@@ -442,10 +442,12 @@
         return {
           label: cleanLabel(opt.textContent),
           icon: opt.dataset.icon || '',
+          rarity: opt.dataset.rarity || '',
           disabled: opt.disabled
         };
       });
       if (options.length === 0) return;
+      var hasRarity = options.some(function (opt) { return opt.rarity !== ''; });
       select.dataset.enhanced = 'true';
 
       // Bọc select gốc để khung mới chiếm đúng ô lưới của select cũ.
@@ -469,6 +471,16 @@
       trigger.style.fontSize = computed.fontSize;
       trigger.style.lineHeight = computed.lineHeight;
       trigger.style.borderRadius = computed.borderRadius;
+
+      // Chấm màu độ hiếm trong trigger, ẩn khi lựa chọn không có độ hiếm.
+      var triggerDot = null;
+      if (hasRarity) {
+        triggerDot = document.createElement('span');
+        triggerDot.className = 'gc-select__dot';
+        triggerDot.setAttribute('aria-hidden', 'true');
+        triggerDot.hidden = true;
+        trigger.appendChild(triggerDot);
+      }
 
       var valueSpan = document.createElement('span');
       valueSpan.className = 'gc-select__value';
@@ -510,6 +522,20 @@
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
         if (opt.disabled) li.setAttribute('aria-disabled', 'true');
+
+        // Chấm màu độ hiếm đặt trước nhãn. Chỉ select có độ hiếm mới dựng
+        // chấm; dòng "Tất cả" vẫn giữ chỗ để nhãn mọi dòng thẳng hàng.
+        if (hasRarity) {
+          var dot = document.createElement('span');
+          dot.className = 'gc-select__dot';
+          if (opt.rarity) {
+            dot.classList.add('gc-select__dot--' + opt.rarity);
+          } else {
+            dot.classList.add('gc-select__dot--none');
+          }
+          dot.setAttribute('aria-hidden', 'true');
+          li.appendChild(dot);
+        }
 
         var text = document.createElement('span');
         text.className = 'gc-select__option-label';
@@ -565,7 +591,7 @@
         });
         valueSpan.textContent = activeOptionLabel();
 
-        // Icon trong trigger đi theo lựa chọn hiện tại.
+        // Icon / chấm màu trong trigger đi theo lựa chọn hiện tại.
         var current = select.options[select.selectedIndex];
         var icon = current && current.dataset ? (current.dataset.icon || '') : '';
         if (icon) {
@@ -574,6 +600,17 @@
         } else {
           triggerIcon.removeAttribute('src');
           triggerIcon.hidden = true;
+        }
+
+        var rarity = current && current.dataset ? (current.dataset.rarity || '') : '';
+        if (triggerDot) {
+          triggerDot.className = 'gc-select__dot';
+          if (rarity) {
+            triggerDot.classList.add('gc-select__dot--' + rarity);
+            triggerDot.hidden = false;
+          } else {
+            triggerDot.hidden = true;
+          }
         }
       }
 

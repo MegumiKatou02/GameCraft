@@ -9,6 +9,7 @@
  * @var array $categories
  * @var array $rarities
  */
+$rarityClasses = \App\Repositories\ItemRepository::RARITY_CLASS;
 $baseQuery = array_filter([
     'q'        => $filters['keyword'],
     'loai'     => $filters['category'] ?: '',
@@ -44,7 +45,7 @@ $baseQuery = array_filter([
       <select id="admin-filter-rarity" name="do_hiem" data-select class="bg-page-bg border border-line-soft text-ink-primary px-4 py-2 rounded-xl font-body text-body-md focus:outline-none focus:border-emerald-action focus:ring-2 focus:ring-emerald-tint">
         <option value="">Tất cả</option>
         <?php foreach ($rarities as $value => $label): ?>
-          <option value="<?= e($value) ?>" <?= $filters['rarity'] === $value ? 'selected' : '' ?>><?= e($label) ?></option>
+          <option value="<?= e($value) ?>" data-rarity="<?= e($rarityClasses[$value] ?? 'common') ?>" <?= $filters['rarity'] === $value ? 'selected' : '' ?>><?= e($label) ?></option>
         <?php endforeach; ?>
       </select>
     </div>

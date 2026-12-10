@@ -178,6 +178,27 @@
     object-fit: cover;
 }
 
+/* Chấm màu độ hiếm (data-rarity của <option>: common / rare / epic / legendary),
+ * cùng bảng màu badge độ hiếm trên thẻ vật phẩm. */
+.gc-select__dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: #475569;          /* common-ink */
+}
+
+.gc-select__dot--common    { background-color: #475569; }   /* common-ink */
+.gc-select__dot--rare      { background-color: #0369A1; }   /* rare-ink */
+.gc-select__dot--epic      { background-color: #6D28D9; }   /* epic-ink */
+.gc-select__dot--legendary { background-color: #B45309; }   /* legendary-ink */
+
+/* Dòng "Tất cả" không có độ hiếm: giữ chỗ để nhãn các dòng thẳng hàng. */
+.gc-select__dot--none {
+    visibility: hidden;
+}
+
 .gc-select__menu {
     position: absolute;
     top: calc(100% + 6px);
