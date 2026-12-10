@@ -49,7 +49,7 @@ $baseQuery = array_filter([
       <div class="md:col-span-2">
         <button type="submit" class="bg-emerald-action hover:bg-emerald-hover text-white w-full px-5 py-2.5 rounded-xl font-section text-label-md inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
           <span class="material-symbols-outlined text-card-title" aria-hidden="true">search</span>
-          <span>Tìm</span>
+          <span>Tìm kiếm</span>
         </button>
       </div>
     </form>
